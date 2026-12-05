@@ -1,0 +1,121 @@
+{
+  "credit": [
+    "Clickism"
+  ],
+  "update": "ClickVillagers: &a&lNueva versión disponible: &f{version}",
+  "no_permission": "No tienes permiso para hacer esto.",
+  "anchor_add": "Anclaste a este aldeano",
+  "anchor_remove": "Quitaste el anclaje de este aldeano",
+  "villager_hopper_place": "Colocaste una tolva para aldeanos",
+  "villager_hopper_break": "Rompiste una tolva para aldeanos",
+  "pick_up_villager": "Recogiste a un aldeano",
+  "enter_partner": "Tienes &l10 segundos&e para escribir el nombre del socio comercial que quieres añadir o quitar &l&nen el chat:",
+  "enter_partner_timeout": "Se canceló la selección del socio comercial.",
+  "claim_villager": "Reclamaste a este aldeano. Usa &f&nShift + clic derecho&a sobre el aldeano para editarlo.",
+  "unclaim_villager": "Liberaste a este aldeano.",
+  "invalid_partner": "Escribe un nombre de jugador válido.",
+  "partner_add": "Añadiste a &l{partner}&a a tu lista de socios comerciales.",
+  "partner_remove": "Quitaste a &l{partner}&e de tu lista de socios comerciales.",
+  "partner_limit_reached": "Se alcanzó el límite de socios comerciales: &6&l{limit}",
+  "hopper_limit_reached": "Se alcanzó el límite de tolvas para aldeanos en este fragmento (chunk): &6&l{limit}",
+  "belongs_to": "Este aldeano pertenece a &6🔑 {owner}",
+  "biome_changed": "Cambiaste el bioma de este aldeano a &l{biome}.",
+  "write_error": "No se pudieron guardar los datos del aldeano: {error}",
+  "read_error": "No se pudieron leer los datos del aldeano: {error}",
+  "trades_reset": "Restableciste los intercambios de este aldeano.",
+  "info_owner": "Propietario",
+  "info_anchored": "Anclado",
+  "info_trade_closed": "Comercio cerrado",
+  "info_trades": "Intercambios",
+  "villager": "Aldeano",
+  "baby_villager": "Aldeano bebé",
+  "zombie_villager": "Aldeano zombi",
+  "baby_zombie_villager": "Aldeano zombi bebé",
+  "villager_with_profession": "Aldeano {profession}",
+  "villager.lore": [
+    "&8Haz clic derecho para volver a colocar al aldeano."
+  ],
+  "villager_hopper": "Tolva para aldeanos",
+  "villager_hopper.lore": [
+    "&8Úsala para recoger aldeanos automáticamente."
+  ],
+  "title_claim_villager": "Reclamar al aldeano",
+  "title_edit": "&2Aldeano de &l{owner}",
+  "title_change_biome": "Elegir el bioma del aldeano",
+  "button_claim_villager": "&6🔒 &lRECLAMAR AL ALDEANO",
+  "button_claim_villager.lore": [
+    "&e&lHaz clic para reclamar a este aldeano.",
+    "&eSolo el propietario puede recoger",
+    "&ea los aldeanos reclamados."
+  ],
+  "button_unclaim_villager": "&4🔓 &lLIBERAR AL ALDEANO",
+  "button_unclaim_villager.lore": [
+    "&c&lHaz clic para liberar a este aldeano.",
+    "&cCualquiera puede recoger a los aldeanos",
+    "&csin reclamar."
+  ],
+  "button_pick_up_villager": "&6&l↑ &lRECOGER AL ALDEANO &6&l↑",
+  "button_pick_up_villager.lore": [
+    "&eHaz clic para recoger a este aldeano."
+  ],
+  "button_partner": "&6✍ &f&lAÑADIR SOCIO COMERCIAL",
+  "button_partner.lore": [
+    "&7Haz clic para añadir o quitar un socio comercial.",
+    "&7Tus socios comerciales pueden comerciar con",
+    "&7todos tus aldeanos."
+  ],
+  "button_trade_open": "&2$ &lCOMERCIO ABIERTO",
+  "button_trade_open.lore": [
+    "&aCualquiera puede comerciar con este aldeano."
+  ],
+  "button_trade_closed": "&4❌ &lCOMERCIO CERRADO",
+  "button_trade_closed.lore": [
+    "&cSolo tú y tus socios comerciales pueden",
+    "&ccomerciar con este aldeano."
+  ],
+  "button_redirect_change_biome_menu": "&6🌲 &lCAMBIAR BIOMA",
+  "button_redirect_change_biome_menu.lore": [
+    "&eHaz clic para cambiar el bioma de este aldeano."
+  ],
+  "button_change_biome.lore": [
+    "&aHaz clic para cambiar el bioma de este aldeano."
+  ],
+  "button_back": "&f◀ &lVOLVER",
+  "button_back.lore": [
+    "&7Vuelve al menú anterior."
+  ],
+  "button_reset_trades": "&4♻ &lRESTABLECER INTERCAMBIOS",
+  "button_reset_trades.lore": [
+    "&cHaz clic en esta receta para restablecer los intercambios.",
+    "&c&lEsta acción no se puede deshacer."
+  ],
+  "biome.desert": "DESIERTO",
+  "biome.jungle": "JUNGLA",
+  "biome.plains": "LLANURAS",
+  "biome.savanna": "SABANA",
+  "biome.snow": "NIEVE",
+  "biome.swamp": "PANTANO",
+  "biome.taiga": "TAIGA",
+  "profession.armorer": "herrero de armaduras",
+  "profession.butcher": "carnicero",
+  "profession.cartographer": "cartógrafo",
+  "profession.cleric": "clérigo",
+  "profession.farmer": "granjero",
+  "profession.fisherman": "pescador",
+  "profession.fletcher": "flechero",
+  "profession.leatherworker": "peletero",
+  "profession.librarian": "bibliotecario",
+  "profession.mason": "albañil",
+  "profession.nitwit": "simplón",
+  "profession.shepherd": "pastor",
+  "profession.toolsmith": "herrero de herramientas",
+  "profession.weaponsmith": "herrero de armas",
+  "usage": "&cUso: {usage}",
+  "pick_up_cooldown": "Espera &l{seconds} s &cpara recoger a este aldeano",
+  "claim_cooldown": "Espera &l{seconds} s &cpara reclamar a este aldeano",
+
+  "config_set": "La opción de configuración \"&l{option}&a\" se estableció en &l{value}.",
+  "config_get": "La opción de configuración \"&l{option}&a\" tiene el valor &l{value}.",
+  "config_path": "Ubicación del archivo de configuración: &f{path}",
+  "config_reload": "Se recargó el archivo de configuración."
+}

@@ -24,7 +24,7 @@ to pick villagers up into your inventory, claim and protect them, change their b
 - **Reset Villager trades** directly in the trading menu! *(Disabled by default, enable in config. Paper/Fabric Only!)*
   - Click on the `Reset Trades` recipe to reset the trades of the villager.
 - Clean messages, sound effects and particle effects.
-- **Language support:** German & English *(Paper/Spigot only)*
+- **Language support:** German, English & Spanish *(Paper/Spigot only)*
 
 ### See Trades at a Glance
 - See picked up villagers' trades in their description!
