@@ -1,0 +1,53 @@
+[versions]
+configured = "0.3.2"
+
+# Define libraries
+[libraries]
+paper-api = { module = "io.papermc.paper:paper-api", version = "1.21-R0.1-SNAPSHOT" }
+annotations = { module = "org.jetbrains:annotations", version = "24.0.1" }
+update-checker = { module = "de.clickism:modrinth-update-checker", version = "1.1" }
+bstats-bukkit = { module = "org.bstats:bstats-bukkit", version = "3.2.1" }
+
+# Configured libraries
+configured-core = { module = "de.clickism:configured-core", version.ref = "configured" }
+configured-yaml = { module = "de.clickism:configured-yaml", version.ref = "configured" }
+configured-json = { module = "de.clickism:configured-json", version.ref = "configured" }
+
+# Configured submodules
+configured-localization = { module = "de.clickism:configured-localization", version.ref = "configured" }
+configured-paper-cmd = { module = "de.clickism:configured-paper-command-adapter", version.ref = "configured" }
+configured-fabric-cmd = { module = "de.clickism:configured-fabric-command-adapter", version.ref = "configured" }
+configured-fabric-noremap-cmd = { module = "de.clickism:configured-fabric-noremap-command-adapter", version.ref = "configured" }
+
+click-gui = { module = "de.clickism:click-gui", version = "1.1" }
+
+
+# Define bundles for subprojects
+[bundles]
+configured-paper = [
+    "configured-core",
+    "configured-yaml",
+    "configured-json",
+    "configured-localization",
+    "configured-paper-cmd",
+]
+configured-fabric-remap = [
+    "configured-core",
+    "configured-yaml",
+    "configured-json",
+    "configured-fabric-cmd",
+]
+configured-fabric = [
+    "configured-core",
+    "configured-yaml",
+    "configured-json",
+    "configured-fabric-noremap-cmd",
+]
+
+# Define Gradle plugin versions
+[plugins]
+shadow = { id = "com.gradleup.shadow", version = "9.6.1" }
+run-paper = { id = "xyz.jpenilla.run-paper", version = "3.1.0" }
+mod-publish = { id = "me.modmuss50.mod-publish-plugin", version = "2.2.1" }
+fabric-loom-remap = { id = "net.fabricmc.fabric-loom-remap", version = "1.19-SNAPSHOT" }
+fabric-loom = { id = "net.fabricmc.fabric-loom", version = "1.19-SNAPSHOT" }
