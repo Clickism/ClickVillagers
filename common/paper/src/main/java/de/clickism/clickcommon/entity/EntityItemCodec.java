@@ -26,6 +26,17 @@ public class EntityItemCodec {
     }
 
     /**
+     * Creates a new EntityItemCodec with the given keys for storing entity data in item meta.
+     *
+     * @param bytesKey    The key for storing the serialized entity bytes.
+     * @param snapshotKey The key for storing the serialized entity snapshot string (for backward compatibility).
+     * @return A new EntityItemCodec instance.
+     */
+    public static EntityItemCodec withKeys(NamespacedKey bytesKey, @Nullable NamespacedKey snapshotKey) {
+        return new EntityItemCodec(new Keys(bytesKey, snapshotKey));
+    }
+
+    /**
      * Writes the given entity's data to the provided item.
      *
      * @param entity The entity to serialize.

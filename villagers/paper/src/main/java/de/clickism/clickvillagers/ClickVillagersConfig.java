@@ -20,7 +20,7 @@ import java.util.Map;
 public interface ClickVillagersConfig {
     Config CONFIG =
         Config.of("plugins/ClickVillagers/config.yml")
-            .version(8)
+            .version(9)
             .keyGenerator(KeyGenerator.withAlternative(key -> key.replace('-', '_')))
             .header("""
                 ---------------------------------------------------------
@@ -184,7 +184,14 @@ public interface ClickVillagersConfig {
         CONFIG.option("allow_zombie_villagers", true)
             .description("""
                 Whether to allow zombie villagers to be picked up.
-                If this is disabled, zombie villagers will not be picked up by villager hoppers.
+                If this is disabled, zombie villagers will also not be picked up by villager hoppers.
+                """);
+
+    ConfigOption<Boolean> ALLOW_WANDERING_TRADERS =
+        CONFIG.option("allow_wandering_traders", true)
+            .description("""
+                Whether to allow wandering traders to be picked up.
+                If this is disabled, wandering traders will also not be picked up by villager hoppers.
                 """);
 
 
