@@ -18,7 +18,7 @@ public class EntityPicker {
         return item;
     }
 
-    Entity putDown(ItemStack item) throws EntitySerializationException {
+    Entity place(ItemStack item) throws EntitySerializationException {
         return codec.spawn(item, null);
     }
 }

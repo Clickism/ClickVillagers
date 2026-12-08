@@ -67,7 +67,7 @@ public class EntityItemCodec {
      * @param item The item to check.
      * @return true if the item is a mob item, false otherwise.
      */
-    boolean isMobItem(ItemStack item) {
+    boolean storesMob(ItemStack item) {
         return readEntitySnapshotString(item).isPresent();
     }
 
