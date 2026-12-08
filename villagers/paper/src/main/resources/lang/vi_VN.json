@@ -1,0 +1,122 @@
+{
+  "credit": [
+    "litsonhoang"
+  ],
+  "update": "ClickVillagers: \u0026a\u0026lCập nhật mới: \u0026f{version}",
+  "no_permission": "Bạn không có quyền để sử dụng lệnh này",
+  "anchor_add": "Đã khoá vị trí dân làng",
+  "anchor_remove": "Bạn đã mở khoá vị trí của con dân làng này",
+  "villager_hopper_place": "Bạn đã đặt một cái phễu dân làng",
+  "villager_hopper_break": "Bạn đã đập một cái phễu dân làng",
+  "pick_up_villager": "Bạn đã nhặt lên một con dân làng",
+  "enter_partner": "Bạn có \u0026l10 giây\u0026eđể nhập tên của người bạn muốn cho phép/gỡ \u0026l\u0026ntrên chat",
+  "enter_partner_timeout": "Đã hết thời gian cho phép/gỡ người chơi sử dụng dân làng",
+  "claim_villager": "Bạn đã đặt sở hữu cho con dân làng này. \u0026f\u0026nShift + Chuột phải\u0026a vào nó để chỉnh sửa thông tin nó.",
+  "unclaim_villager": "Bạn đã bỏ sở hữu con dân làng này.",
+  "invalid_partner": "Vui lòng nhập đúng tên người chơi.",
+  "partner_add": "Đã thêm \u0026l{partner}\u0026a vào trong danh sách cho phép sử dụng dân làng.",
+  "partner_remove": "Đã gỡ \u0026l{partner}\u0026a vào trong danh sách cho phép sử dụng dân làng.",
+  "partner_limit_reached": "Danh sách cho phép sử dụng dân làng quá giới hạn: \u00266\u0026l{limit}",
+  "hopper_limit_reached": "Phễu dân làng đã đạt đến giới hạn sức chứa: \u00266\u0026l{limit}",
+  "belongs_to": "Dân làng này thuộc về: \u00266🔑 {owner}",
+  "biome_changed": "Đã chỉnh biome của dân làng sang \u0026l{biome}.",
+  "write_error": "Không thể thay đổi data của dân làng: {error}",
+  "read_error": "Không thể đọc được data của dân làng: {error}",
+  "trades_reset": "Bạn đã đặt lại giao dịch của dân làng này.",
+  "info_owner": "Chủ nhân",
+  "info_anchored": "Giữ vị trí",
+  "info_trade_closed": "Đã khoá trao đổi",
+  "info_trades": "Trao đổi",
+  "villager": "Dân làng",
+  "baby_villager": "Dân làng trẻ em",
+  "zombie_villager": "Dân làng zombie",
+  "baby_zombie_villager": "Dân làng zombie trẻ em",
+  "villager_with_profession": "Dân làng {profession}",
+  "villager.lore": [
+    "\u00268Chuột phải để đặt lại dân làng."
+  ],
+  "villager_hopper": "Phễu dân làng",
+  "villager_hopper.lore": [
+    "\u00268Sử dụng cái phễu này để thu thập dân làng tự động"
+  ],
+  "title_claim_villager": "Nhận sở hữu dân làng",
+  "title_edit": "Dân làng của \u0026l{owner}\u00262 ",
+  "title_change_biome": "Chọn Biome của dân làng",
+  "button_claim_villager": "\u00266🔒 \u0026lNHẬN SỞ HỮU DÂN LÀNG",
+  "button_claim_villager.lore": [
+    "\u0026e\u0026lNhấp để nhận sở hữu dân làng",
+    "\u0026eDân làng đã được sở hữu chỉ có thể nhặt được lên",
+    "\u0026ebởi chủ của nó"
+  ],
+  "button_unclaim_villager": "\u00264🔓 \u0026lBỎ SỞ HỮU DÂN LÀNG",
+  "button_unclaim_villager.lore": [
+    "\u0026c\u0026lNhấp để bỏ sở hữu dân làng",
+    "\u0026cDân làng sẽ được bỏ sở hữu chủ và sẽ nhận sở hữu",
+    "\u0026cbởi bất cứ ai"
+  ],
+  "button_pick_up_villager": "\u00266\u0026l↑ \u0026lNHẶT DÂN LÀNG \u00266\u0026l↑",
+  "button_pick_up_villager.lore": [
+    "\u0026eNhấp để nhặt dân làng"
+  ],
+  "button_partner": "\u00266✍ \u0026f\u0026lCHO PHÉP NGƯỜI SỬ DỤNG DÂN LÀNG",
+  "button_partner.lore": [
+    "\u00267Nhấp để thêm người chơi được",
+    "\u00267sử dụng dân làng của mình"
+  ],
+  "button_trade_open": "\u00262$ \u0026lMỞ TRAO ĐỔI",
+  "button_trade_open.lore": [
+    "\u0026aMọi người có thể trao đổi với dân làng này."
+  ],
+  "button_trade_closed": "\u00264❌ \u0026lĐÓNG TRAO ĐỔI",
+  "button_trade_closed.lore": [
+    "\u0026cChỉ có bạn mới có thể trao đổi",
+    "\u0026cvới dân làng này"
+  ],
+  "button_redirect_change_biome_menu": "\u00266🌲 \u0026lĐỔI BIOME",
+  "button_redirect_change_biome_menu.lore": [
+    "\u0026eNhấp vào để đổi biome của con đân làng này."
+  ],
+  "button_change_biome.lore": [
+    "\u0026aNhấp vào để đổi biome của con dân làng này"
+  ],
+  "button_back": "\u0026f◀ \u0026lBACK",
+  "button_back.lore": [
+    "\u00267Quay về trang trước."
+  ],
+  "button_reset_trades": "&4♻ &lĐẶT LẠI GIAO DỊCH",
+  "button_reset_trades.lore": [
+    "&cNhấp vào công thức này để đặt lại giao dịch.",
+    "&c&lHành động này không thể hoàn tác."
+  ],
+  "biome.desert": "SA MẠC",
+  "biome.jungle": "RỪNG",
+  "biome.plains": "ĐỒNG BẰNG",
+  "biome.savanna": "ĐỒNG CỎ (SAVANNA)",
+  "biome.snow": "LỀU TUYẾT",
+  "biome.swamp": "SWAMP",
+  "biome.taiga": "RỪNG TAIGA",
+  "profession.armorer": "Thợ Rèn",
+  "profession.butcher": "Người bán thịt",
+  "profession.cartographer": "Thợ bản dồ",
+  "profession.cleric": "Giáo sĩ",
+  "profession.farmer": "Nông dân",
+  "profession.fisherman": "Ngư dân đánh cá",
+  "profession.fletcher": "Thợ làm cung",
+  "profession.leatherworker": "Thợ làm da",
+  "profession.librarian": "Thủ thư",
+  "profession.mason": "Thợ nề",
+  "profession.nitwit": "Kẻ giữ làng",
+  "profession.shepherd": "Người chăn cừu",
+  "profession.toolsmith": "Thợ rèn dụng cụ",
+  "profession.weaponsmith": "Thợ rèn vũ khí",
+  "usage": "\u0026cCách sử dụng: {usage}",
+  "reload_success": "Đã reload config của \u0026lClickVillagers",
+  "reload_fail": "Không thể reload config của\u0026lClickVillagers",
+  "pick_up_cooldown": "Hãy đợi \u0026l{seconds} giây \u0026cđể nhặt được dân làng này",
+  "claim_cooldown": "Hãy đợi \u0026l{seconds} giây \u0026cđể sở hữu được dân làng này",
+
+  "config_set": "Tùy chọn cấu hình \"&l{option}&a\" đã được đặt thành &l{value}.",
+  "config_get": "Tùy chọn cấu hình \"&l{option}&a\" có giá trị &l{value}.",
+  "config_path": "Tệp cấu hình nằm tại: &f{path}",
+  "config_reload": "Đã reload tệp cấu hình."
+}

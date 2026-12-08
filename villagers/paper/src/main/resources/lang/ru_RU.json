@@ -1,0 +1,120 @@
+{
+  "credit": [
+    "MadokaStudio"
+  ],
+  "update": "ClickVillagers: \u0026a\u0026lДоступная новая версия: \u0026f{version}",
+  "no_permission": "У вас нет прав, чтобы использовать это.",
+  "anchor_add": "Вы закрепили жителя",
+  "anchor_remove": "Вы открепили жителя",
+  "villager_hopper_place": "Вы поставили воронку для жителей",
+  "villager_hopper_break": "Вы убрали воронку для жителей",
+  "pick_up_villager": "Вы подобрали жителя",
+  "enter_partner": "У вас есть \u0026l10 секунд\u0026e чтобы ввести имя торгового партнера, которого вы хотите добавить/удалить \u0026l\u0026nв чат:",
+  "enter_partner_timeout": "Выбор торгового партнера отклонен.",
+  "claim_villager": "Вы подобрали жителя. \u0026f\u0026nShift + ПКМ\u0026a чтобы редактировать его.",
+  "unclaim_villager": "Вы отменили права на этого жителя.",
+  "invalid_partner": "Введите настоящее имя игрока.",
+  "partner_add": "Добавлен \u0026l{partner}\u0026a в список торговых партнеров.",
+  "partner_remove": "Убран \u0026l{partner}\u0026e из списка партнеров.",
+  "partner_limit_reached": "Лимит торговых партнеров: \u00266\u0026l{limit}",
+  "hopper_limit_reached": "Лимит воронки для жителей на один чанк: \u00266\u0026l{limit}",
+  "belongs_to": "Житель пренадлежит: \u00266🔑 {owner}",
+  "biome_changed": "Биом для жителя изменен на \u0026l{biome}.",
+  "write_error": "Ошибка записи данных: {error}",
+  "read_error": "Ошибка чтения данных: {error}",
+  "trades_reset": "Вы сбросили трейды этого жителя.",
+  "info_owner": "Владелец",
+  "info_anchored": "Прикреплен",
+  "info_trade_closed": "Трейды закрыты",
+  "info_trades": "Трейды",
+  "villager": "Житель",
+  "baby_villager": "Ребенок житель",
+  "zombie_villager": "Зомби житель",
+  "baby_zombie_villager": "Ребенок зомби житель",
+  "villager.lore": [
+    "\u00268ПКМ, чтобы поставить жителя."
+  ],
+  "villager_hopper": "Воронка для жителей",
+  "villager_hopper.lore": [
+    "\u00268Автоматически собирает жителей."
+  ],
+  "title_claim_villager": "Подобрать жителя",
+  "title_edit": "\u0026l{owner}\u00262 житель",
+  "title_change_biome": "Выбрать биом жителя",
+  "button_claim_villager": "\u00266🔒 \u0026lЗАПРИВАТИТЬ ЖИТЕЛ",
+  "button_claim_villager.lore": [
+    "\u0026e\u0026lНажмите, чтобы заприватить этого жителя",
+    "\u0026eЖителей под приватом может забирать только",
+    "\u0026eих владелец."
+  ],
+  "button_unclaim_villager": "\u00264🔓 \u0026lСНЯТЬ ПРИВАТ С ЖИТЕЛЯ",
+  "button_unclaim_villager.lore": [
+    "\u0026c\u0026lНажмите, чтобы снять приват с жителя.",
+    "\u0026cЖителей без привата может забрать",
+    "\u0026cлюбой желающий."
+  ],
+  "button_pick_up_villager": "\u00266\u0026l↑ \u0026lЗАБРАТЬ ЖИТЕЛЯ \u00266\u0026l↑",
+  "button_pick_up_villager.lore": [
+    "\u0026eНажмите, чтобы забрать жителя."
+  ],
+  "button_partner": "\u00266✍ \u0026f\u0026lДОБАВИТЬ ТОРГОВОГО ПАРТНЕРА",
+  "button_partner.lore": [
+    "\u00267Нажмите, чтобы добавить/убрать торгового партнера",
+    "\u00267Торговые партнеры могут торговать со всеми",
+    "\u00267вашими жителями."
+  ],
+  "button_trade_open": "\u00262$ \u0026lОТКРЫТЬ ТОРГОВЛЮ",
+  "button_trade_open.lore": [
+    "\u0026aЛюбой игрок может торговать."
+  ],
+  "button_trade_closed": "\u00264❌ \u0026lЗАКРЫТЬ ТОРГОВЛЮ",
+  "button_trade_closed.lore": [
+    "\u0026cТолько вы и ваши партнеры",
+    "\u0026cмогут торговать с жителями."
+  ],
+  "button_redirect_change_biome_menu": "\u00266🌲 \u0026lВЫБРАТЬ БИОМ",
+  "button_redirect_change_biome_menu.lore": [
+    "\u0026eНажмите, чтобы выбрать биом для жителя."
+  ],
+  "button_change_biome.lore": [
+    "\u0026aНажмите, чтобы выбрать биом для жителя."
+  ],
+  "button_back": "\u0026f◀ \u0026lНАЗАД",
+  "button_back.lore": [
+    "\u00267Вернуться в прошлое меню."
+  ],
+  "button_reset_trades": "&4♻ &lСБРОСИТЬ ТРЕЙДЫ",
+  "button_reset_trades.lore": [
+    "&cНажмите на этот рецепт, чтобы сбросить трейды.",
+    "&c&lЭто нельзя отменить."
+  ],
+  "biome.desert": "ПУСТЫНЯ",
+  "biome.jungle": "ДЖУНГЛИ",
+  "biome.plains": "РАВНИНА",
+  "biome.savanna": "САВАННА",
+  "biome.snow": "СНЕГ",
+  "biome.swamp": "БОЛОТО",
+  "biome.taiga": "ТАЙГА",
+  "profession.armorer": "Броневик",
+  "profession.butcher": "Мясник",
+  "profession.cartographer": "Картограф",
+  "profession.cleric": "Священник",
+  "profession.farmer": "Фермер",
+  "profession.fisherman": "Рыбак",
+  "profession.fletcher": "Лучник",
+  "profession.leatherworker": "Кожевник",
+  "profession.librarian": "Библиотекарь",
+  "profession.mason": "Каменщик",
+  "profession.nitwit": "Безработный",
+  "profession.shepherd": "Пастух",
+  "profession.toolsmith": "Инструментальщик",
+  "profession.weaponsmith": "Оружейник",
+  "usage": "\u0026cИспользование: {usage}",
+  "pick_up_cooldown": "Подождите \u0026l{seconds} секунд \u0026cперед тем, как подобрать жителя",
+  "claim_cooldown": "Подождите \u0026l{seconds} секунд \u0026cперед тем, как заприватить жителя",
+
+  "config_set": "Опция конфигурации \"&l{option}&a\" установлена на &l{value}.",
+  "config_get": "Опция конфигурации \"&l{option}&a\" имеет значение &l{value}.",
+  "config_path": "Файл конфигурации находится по пути: &f{path}",
+  "config_reload": "Файл конфигурации перезагружен."
+}
