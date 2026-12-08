@@ -1,8 +1,5 @@
 plugins {
-    id("java")
-    id("com.gradleup.shadow") version "9.4.2"
-    id("xyz.jpenilla.run-paper") version "3.0.2"
-    id("me.modmuss50.mod-publish-plugin") version "2.2.0"
+    `common-paper`
 }
 
 val pluginVersion = property("plugin_version").toString()
@@ -51,7 +48,7 @@ java {
 
 tasks.runServer {
     dependsOn(tasks.build)
-    minecraftVersion("26.3")
+    minecraftVersion("26.4")
     javaLauncher.set(javaToolchains.launcherFor {
         languageVersion.set(JavaLanguageVersion.of(25))
     })
@@ -88,32 +85,5 @@ tasks.processResources {
     filteringCharset = "UTF-8"
     filesMatching("plugin.yml") {
         expand(props)
-    }
-}
-
-publishMods {
-    displayName.set("ClickVillagers $pluginVersion for Paper")
-    file.set(tasks.shadowJar.get().archiveFile)
-    version.set(project.version.toString())
-    changelog.set(rootProject.file("paper/CHANGELOG.md").readText())
-    type.set(STABLE)
-    modLoaders.add("paper")
-    modLoaders.add("purpur")
-    modLoaders.add("folia")
-    val mcVersionStart = "1.21"
-    val mcVersionEnd = "26.3"
-    modrinth {
-        accessToken.set(System.getenv("MODRINTH_TOKEN"))
-        projectId.set("BITzwT7B")
-        minecraftVersionRange {
-            start = mcVersionStart
-            end = mcVersionEnd
-        }
-    }
-    github {
-        displayName.set("$pluginVersion (Paper)")
-        accessToken.set(System.getenv("GITHUB_TOKEN"))
-        repository.set("Clickism/ClickVillagers")
-        commitish.set("master")
     }
 }

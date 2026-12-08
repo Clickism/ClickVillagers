@@ -19,7 +19,9 @@ include(
     ":villagers:paper",
     ":villagers:fabric",
     ":mobs:paper",
-    ":mobs:fabric"
+    ":mobs:fabric",
+    // TODO: Remove, used fo
+    ":paper"
 )
 
 // Configure stonecutter
