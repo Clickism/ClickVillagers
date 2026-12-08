@@ -1,5 +1,6 @@
 package de.clickism.clickcommon.entity;
 
+import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.inventory.ItemStack;
 
@@ -18,7 +19,7 @@ public class EntityPicker {
         return item;
     }
 
-    Entity place(ItemStack item) throws EntitySerializationException {
-        return codec.spawn(item, null);
+    Entity place(ItemStack item, Location location) throws EntitySerializationException {
+        return codec.spawn(item, location);
     }
 }

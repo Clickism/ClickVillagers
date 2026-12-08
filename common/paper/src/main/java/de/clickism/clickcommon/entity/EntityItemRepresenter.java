@@ -4,6 +4,7 @@ import com.destroystokyo.paper.profile.ProfileProperty;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.SkullMeta;
 
 import java.util.UUID;
 
@@ -26,9 +27,8 @@ public interface EntityItemRepresenter {
      * @param textures the base64-encoded texture string
      */
     default void setPlayerHeadTexture(ItemStack item, String textures) {
-        item.editMeta(meta -> {
-            var uuid = UUID.randomUUID();
-            var profile = Bukkit.createProfile(uuid, uuid.toString().substring(0, 16));
+        item.editMeta(SkullMeta.class, meta -> {
+            var profile = Bukkit.createProfile(UUID.randomUUID());
             var property = new ProfileProperty("textures", textures);
             profile.setProperty(property);
         });

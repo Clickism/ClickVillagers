@@ -9,6 +9,13 @@ import org.bukkit.persistence.PersistentDataType;
 
 import java.util.Optional;
 
+/**
+ * A codec for serializing and deserializing entities to and from item stacks.
+ * <p>
+ * Uses {@link Bukkit#getUnsafe()} to serialize and deserialize entities.
+ * <p>
+ * Supports backward compatibility with older versions that used {@link org.bukkit.entity.EntitySnapshot} for serialization.
+ */
 @SuppressWarnings("UnstableApiUsage")
 public class EntityItemCodec {
     private final Keys keys;
@@ -18,57 +25,108 @@ public class EntityItemCodec {
     }
 
     /**
-     * Writes the given entity's snapshot to the provided item.
+     * Writes the given entity's data to the provided item.
      *
      * @param entity The entity to serialize.
-     * @param item   The item to write the entity snapshot to.
+     * @param item   The item to write the entity data to.
      * @throws EntitySerializationException If the entity cannot be serialized.
      */
-    void write(Entity entity, ItemStack item) throws EntitySerializationException {
-        var snapshot = entity.createSnapshot();
-        if (snapshot == null) {
-            throw new EntitySerializationException("Failed to create snapshot for entity: " + entity);
+    public void write(Entity entity, ItemStack item) throws EntitySerializationException {
+        try {
+            @SuppressWarnings("deprecation")
+            var bytes = Bukkit.getUnsafe().serializeEntity(entity);
+            if (bytes == null || bytes.length == 0) {
+                throw new EntitySerializationException("Serialized byte array was empty or null for entity: " + entity);
+            }
+            item.editMeta(meta -> {
+                // Store the serialized entity data in the item's persistent data container
+                meta.getPersistentDataContainer().set(
+                    keys.dataKey,
+                    PersistentDataType.BYTE_ARRAY,
+                    bytes
+                );
+            });
+        } catch (Exception e) {
+            throw new EntitySerializationException("Failed to serialize entity: " + entity, e);
         }
-        var string = snapshot.getAsString();
-        item.editMeta(meta -> {
-            // Store the entity snapshot string in the item's persistent data container
-            meta.getPersistentDataContainer().set(
-                keys.dataKey,
-                PersistentDataType.STRING,
-                string
-            );
-        });
     }
 
     /**
-     * Reads the entity snapshot from the given item and spawns the entity at the specified location.
+     * Reads the entity data from the provided item and spawns the entity at the specified location.
      *
      * @param item     The item containing the entity snapshot.
      * @param location The location to spawn the entity.
      * @return The spawned entity.
      * @throws EntitySerializationException If the entity cannot be deserialized or spawned.
      */
-    Entity spawn(ItemStack item, Location location) throws EntitySerializationException {
-        var snapshotString = readEntitySnapshotString(item);
-        if (snapshotString.isEmpty()) {
-            throw new EntitySerializationException("No entity snapshot found in item: " + item);
+    public Entity spawn(ItemStack item, Location location) throws EntitySerializationException {
+        // Check for backward compatibilty (older versions used EntitySnapshot)
+        var snapshotString = readSnapshot(item);
+        if (snapshotString.isPresent()) {
+            return spawnFromSnapshot(snapshotString.get(), location);
         }
+        // Read from bytes
+        var bytes = readBytes(item)
+            .orElseThrow(() -> new EntitySerializationException("No stored entity bytes found in item: " + item));
         try {
-            var snapshot = Bukkit.getEntityFactory().createEntitySnapshot(snapshotString.get());
-            return snapshot.createEntity(location);
+            var world = location.getWorld();
+            if (world == null) {
+                throw new EntitySerializationException("Location world is null for location: " + location);
+            }
+            // TODO: See if preserveUUID makes sense?
+            @SuppressWarnings("deprecation")
+            var entity = Bukkit.getUnsafe().deserializeEntity(bytes, world, true);
+            if (entity == null) {
+                throw new EntitySerializationException("Deserialized entity was null for item: " + item);
+            }
+            return entity;
         } catch (Exception e) {
-            throw new EntitySerializationException("Failed to create entity from snapshot: " + snapshotString.get(), e);
+            throw new EntitySerializationException("Failed to deserialize entity from item: " + item, e);
         }
     }
 
     /**
-     * Checks if the given item stores a mob snapshot in its persistent data container.
+     * Spawns an entity from a snapshot string at the specified location.
+     *
+     * @param snapshotString The snapshot string representing the entity.
+     * @param location       The location to spawn the entity.
+     * @return The spawned entity.
+     * @throws EntitySerializationException If the entity cannot be created from the snapshot.
+     */
+    protected Entity spawnFromSnapshot(String snapshotString, Location location) throws EntitySerializationException {
+        try {
+            var snapshot = Bukkit.getEntityFactory().createEntitySnapshot(snapshotString);
+            return snapshot.createEntity(location);
+        } catch (Exception e) {
+            throw new EntitySerializationException("Failed to create entity from snapshot: " + snapshotString, e);
+        }
+    }
+
+    /**
+     * Checks if the given item stores an entity in its data.
      *
      * @param item The item to check.
-     * @return true if the item is a mob item, false otherwise.
+     * @return true if the item is an entity item, false otherwise.
      */
-    boolean storesMob(ItemStack item) {
-        return readEntitySnapshotString(item).isPresent();
+    public boolean storesEntity(ItemStack item) {
+        return readBytes(item).isPresent()
+               // For backward compatibility
+               || readSnapshot(item).isPresent();
+    }
+
+    /**
+     * Reads the mob snapshot bytes from the given item.
+     *
+     * @param item The item to read from.
+     * @return An Optional containing the mob snapshot bytes if present, or an empty Optional if not.
+     */
+    protected Optional<byte[]> readBytes(ItemStack item) {
+        var meta = item.getItemMeta();
+        if (meta == null) return Optional.empty();
+        var container = meta.getPersistentDataContainer();
+        var bytes = container.get(keys.dataKey, PersistentDataType.BYTE_ARRAY);
+        if (bytes == null) return Optional.empty();
+        return Optional.of(bytes);
     }
 
     /**
@@ -77,7 +135,7 @@ public class EntityItemCodec {
      * @param item The item to read from.
      * @return An Optional containing the mob snapshot string if present, or an empty Optional if not.
      */
-    Optional<String> readEntitySnapshotString(ItemStack item) {
+    protected Optional<String> readSnapshot(ItemStack item) {
         var meta = item.getItemMeta();
         if (meta == null) return Optional.empty();
         var container = meta.getPersistentDataContainer();
