@@ -13,9 +13,10 @@ public class EntityPicker {
         this.representer = representer;
     }
 
-    ItemStack pickUp(Entity entity) throws EntitySerializationException {
+    ItemStack pickup(Entity entity) throws EntitySerializationException {
         var item = representer.represent(entity);
         codec.write(entity, item);
+        entity.remove(); // Remove the entity after serialization
         return item;
     }
 

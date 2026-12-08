@@ -31,6 +31,7 @@ public interface EntityItemRepresenter {
             var profile = Bukkit.createProfile(UUID.randomUUID());
             var property = new ProfileProperty("textures", textures);
             profile.setProperty(property);
+            meta.setPlayerProfile(profile);
         });
     }
 }

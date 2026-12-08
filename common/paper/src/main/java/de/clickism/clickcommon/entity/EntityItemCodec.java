@@ -6,6 +6,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Entity;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
@@ -33,6 +34,7 @@ public class EntityItemCodec {
      */
     public void write(Entity entity, ItemStack item) throws EntitySerializationException {
         try {
+            // TODO: What happens if entity not persistent?
             @SuppressWarnings("deprecation")
             var bytes = Bukkit.getUnsafe().serializeEntity(entity);
             if (bytes == null || bytes.length == 0) {
@@ -41,7 +43,7 @@ public class EntityItemCodec {
             item.editMeta(meta -> {
                 // Store the serialized entity data in the item's persistent data container
                 meta.getPersistentDataContainer().set(
-                    keys.dataKey,
+                    keys.bytes,
                     PersistentDataType.BYTE_ARRAY,
                     bytes
                 );
@@ -75,9 +77,13 @@ public class EntityItemCodec {
             }
             // TODO: See if preserveUUID makes sense?
             @SuppressWarnings("deprecation")
-            var entity = Bukkit.getUnsafe().deserializeEntity(bytes, world, true);
+            var entity = Bukkit.getUnsafe().deserializeEntity(bytes, world, false);
             if (entity == null) {
                 throw new EntitySerializationException("Deserialized entity was null for item: " + item);
+            }
+            // Spawn the entity at the specified location
+            if (!entity.spawnAt(location)) {
+                throw new EntitySerializationException("Failed to spawn entity at location: " + location);
             }
             return entity;
         } catch (Exception e) {
@@ -109,9 +115,15 @@ public class EntityItemCodec {
      * @return true if the item is an entity item, false otherwise.
      */
     public boolean storesEntity(ItemStack item) {
-        return readBytes(item).isPresent()
-               // For backward compatibility
-               || readSnapshot(item).isPresent();
+        var meta = item.getItemMeta();
+        if (meta == null) return false;
+        var container = meta.getPersistentDataContainer();
+        // Check if bytes key is present
+        if (container.has(keys.bytes, PersistentDataType.BYTE_ARRAY)) {
+            return true;
+        }
+        // For backward compatibility, check for snapshot key if present
+        return keys.snapshot != null && container.has(keys.snapshot, PersistentDataType.STRING);
     }
 
     /**
@@ -124,7 +136,9 @@ public class EntityItemCodec {
         var meta = item.getItemMeta();
         if (meta == null) return Optional.empty();
         var container = meta.getPersistentDataContainer();
-        var bytes = container.get(keys.dataKey, PersistentDataType.BYTE_ARRAY);
+
+        // Read serialized bytes from the item's persistent data container
+        var bytes = container.get(keys.bytes, PersistentDataType.BYTE_ARRAY);
         if (bytes == null) return Optional.empty();
         return Optional.of(bytes);
     }
@@ -136,19 +150,28 @@ public class EntityItemCodec {
      * @return An Optional containing the mob snapshot string if present, or an empty Optional if not.
      */
     protected Optional<String> readSnapshot(ItemStack item) {
+        // Check if snapshot key is null (for backward compatibility)
+        if (keys.snapshot == null) return Optional.empty();
+
         var meta = item.getItemMeta();
         if (meta == null) return Optional.empty();
         var container = meta.getPersistentDataContainer();
-        var string = container.get(keys.dataKey, PersistentDataType.STRING);
-        if (string == null) return Optional.empty();
-        return Optional.of(string);
+
+        // Read the snapshot string from the item's persistent data container
+        var snapshot = container.get(keys.snapshot, PersistentDataType.STRING);
+        if (snapshot == null) return Optional.empty();
+        return Optional.of(snapshot);
     }
 
     /**
      * Keys used for storing entity snapshot data in item meta.
+     *
+     * @param bytes The key for storing the serialized entity bytes.
+     * @param snapshot The key for storing the serialized entity snapshot string (for backward compatibility).
      */
     public record Keys(
-        NamespacedKey dataKey
+        NamespacedKey bytes,
+        @Nullable NamespacedKey snapshot
     ) {
     }
 }
