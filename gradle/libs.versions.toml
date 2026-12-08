@@ -21,7 +21,6 @@ configured-fabric-noremap-cmd = { module = "de.clickism:configured-fabric-norema
 
 click-gui = { module = "de.clickism:click-gui", version = "1.1" }
 
-
 # Define bundles for subprojects
 [bundles]
 configured-paper = [
@@ -49,5 +48,6 @@ configured-fabric = [
 shadow = { id = "com.gradleup.shadow", version = "9.6.1" }
 run-paper = { id = "xyz.jpenilla.run-paper", version = "3.1.0" }
 mod-publish = { id = "me.modmuss50.mod-publish-plugin", version = "2.2.1" }
+paperweight-userdev = { id = "io.papermc.paperweight.userdev", version = "2.0.0-beta.24"}
 fabric-loom-remap = { id = "net.fabricmc.fabric-loom-remap", version = "1.19-SNAPSHOT" }
 fabric-loom = { id = "net.fabricmc.fabric-loom", version = "1.19-SNAPSHOT" }

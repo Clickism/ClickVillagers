@@ -16,6 +16,7 @@ dependencies {
     implementation(pluginDep(libs.plugins.shadow))
     implementation(pluginDep(libs.plugins.run.paper))
     implementation(pluginDep(libs.plugins.mod.publish))
+    implementation(pluginDep(libs.plugins.paperweight.userdev))
 
     implementation(files(libs.javaClass.superclass.protectionDomain.codeSource.location))
 }

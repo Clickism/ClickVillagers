@@ -1,4 +1,5 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+import io.papermc.paperweight.userdev.PaperweightUserDependenciesExtension
 import org.gradle.accessors.dm.LibrariesForLibs
 import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
@@ -39,11 +40,14 @@ private fun Project.configure() {
     pluginManager.apply("com.gradleup.shadow")
     pluginManager.apply("xyz.jpenilla.run-paper")
     pluginManager.apply("me.modmuss50.mod-publish-plugin")
+    pluginManager.apply("io.papermc.paperweight.userdev")
 
     val libs = the<LibrariesForLibs>()
 
     dependencies {
-        "compileOnly"(libs.paper.api)
+        extensions.configure<PaperweightUserDependenciesExtension>{
+            paperDevBundle(libs.paper.api.map { it.version!! })
+        }
         "compileOnly"(libs.annotations)
         "implementation"(project(":common:paper"))
     }
