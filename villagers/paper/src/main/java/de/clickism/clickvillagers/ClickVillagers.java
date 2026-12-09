@@ -1,14 +1,13 @@
 package de.clickism.clickvillagers;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import de.clickism.clickcommon.entity.EntityItemCodec;
-import de.clickism.clickcommon.entity.EntityPicker;
+import de.clickism.clickcommon.UpdateNotifier;
 import de.clickism.clickcommon.entity.listener.EntityDispenserListener;
 import de.clickism.clickcommon.entity.listener.EntityPickupListener;
 import de.clickism.clickcommon.entity.listener.EntityPlaceListener;
-import de.clickism.clickvillagers.entity.VillagerItemRepresenter;
 import de.clickism.clickvillagers.entity.VillagerPicker;
 import de.clickism.clickvillagers.entity.VillagerPickupHandler;
+import de.clickism.clickvillagers.entity.VillagerTextures;
 import de.clickism.configured.papercommandadapter.PaperCommandAdapter;
 import de.clickism.configured.papercommandadapter.command.GetCommand;
 import de.clickism.configured.papercommandadapter.command.PathCommand;
@@ -18,7 +17,6 @@ import de.clickism.modrinthupdatechecker.ModrinthUpdateChecker;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
-import org.bukkit.NamespacedKey;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.logging.Logger;
@@ -38,6 +36,8 @@ public class ClickVillagers extends JavaPlugin {
      */
     public static Logger LOGGER;
 
+    private UpdateNotifier updateNotifier = new UpdateNotifier(null);
+
     @Override
     public void onLoad() {
         INSTANCE = this;
@@ -47,6 +47,7 @@ public class ClickVillagers extends JavaPlugin {
     @Override
     public void onEnable() {
         CONFIG.load(); // Will also load messages
+        VillagerTextures.loadTextures(); // Load villager textures
 
         // Check for updates
         if (CHECK_UPDATES.get()) {
@@ -67,6 +68,8 @@ public class ClickVillagers extends JavaPlugin {
         manager.registerEvents(new EntityPickupListener(handler), this);
         manager.registerEvents(new EntityPlaceListener(handler), this);
         manager.registerEvents(new EntityDispenserListener(handler, ENABLE_DISPENSERS::get), this);
+
+        manager.registerEvents(updateNotifier, this);
     }
 
     @SuppressWarnings("UnstableApiUsage")
@@ -88,6 +91,7 @@ public class ClickVillagers extends JavaPlugin {
      * Checks for updates on Modrinth and notifies the user if a newer version is available.
      */
     private void checkForUpdates() {
+        LOGGER.info("Checking for updates...");
         var minecraftVersion = getServer().getMinecraftVersion();
         ModrinthUpdateChecker.paper("clickvillagers")
             .minecraftVersion(minecraftVersion)
@@ -95,8 +99,14 @@ public class ClickVillagers extends JavaPlugin {
             .onVersion(version -> {
                 if (version.strippedVersionNumber().equals(minecraftVersion)) return;
                 // Newer version
-                // TODO: Notify
+                var message = String.format(
+                    "\n\nNewer version available for ClickVillagers: %s\nChangelog:\n%s\n",
+                    version.strippedVersionNumber(), version.changelog()
+                );
+                LOGGER.info(message.indent(4));
+                updateNotifier.version(version);
             })
+            .onError(error -> LOGGER.warning("Failed to check for updates: " + error.getMessage()))
             .check();
     }
 }
