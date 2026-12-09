@@ -31,14 +31,14 @@ public interface ClickVillagersConfig {
 
     ConfigOption<String> LANGUAGE =
         CONFIG.option("language", "en_US")
+            // TODO: Automate available languages by checking the localization folder
             .description("""
                 Language of the plugin.
                 Available languages: en_US, de_DE, ru_RU, vi_VN
-                """);
-    // TODO: Comment back in
-//                    .onChange(lang -> Message.LOCALIZATION
-//                            .language(lang)
-//                            .load());
+                """)
+            .onChange(lang -> Messages.LOCALIZATION
+                .language(lang)
+                .load());
 
     ConfigOption<Boolean> CHECK_UPDATES =
         CONFIG.option("check_updates", true)

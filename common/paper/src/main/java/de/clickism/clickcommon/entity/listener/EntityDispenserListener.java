@@ -3,8 +3,8 @@ package de.clickism.clickcommon.entity.listener;
 import de.clickism.clickcommon.entity.EntityPickupHandler;
 import de.clickism.clickcommon.entity.PickCause;
 import io.papermc.paper.event.block.BlockPreDispenseEvent;
-import org.bukkit.block.data.Directional;
 import org.bukkit.block.Dispenser;
+import org.bukkit.block.data.Directional;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
@@ -34,7 +34,9 @@ public class EntityDispenserListener implements Listener {
 
         handler.place(item, location, null, PickCause.DISPENSER).ifSuccess(entity -> {
             item.subtract(1);
-            dispenser.getSnapshotInventory().setItem(event.getSlot(), item.isEmpty() ? null : item);
+            dispenser.getSnapshotInventory().setItem(event.getSlot(), item.isEmpty()
+                ? null
+                : item);
             dispenser.update(true, false);
         });
     }

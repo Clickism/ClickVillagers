@@ -25,6 +25,17 @@ public abstract class EntityPickupHandler {
     }
 
     /**
+     * Plays a swoop effect at the entity's location.
+     *
+     * @param entity The entity at whose location the effect will be played.
+     */
+    public static void playSwoopEffect(Entity entity) {
+        var loc = entity.getLocation().add(0, .25, 0);
+        entity.getWorld().spawnParticle(Particle.SWEEP_ATTACK, loc, 1);
+        entity.getWorld().playSound(loc, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1, .5f);
+    }
+
+    /**
      * Returns the EntityPicker used by this handler.
      *
      * @return the EntityPicker instance
@@ -115,17 +126,6 @@ public abstract class EntityPickupHandler {
      */
     protected void onPickup(PickupRequest request, ItemStack item) {
         playSwoopEffect(request.entity());
-    }
-
-    /**
-     * Plays a swoop effect at the entity's location.
-     *
-     * @param entity The entity at whose location the effect will be played.
-     */
-    public static void playSwoopEffect(Entity entity) {
-        var loc = entity.getLocation().add(0, .25, 0);
-        entity.getWorld().spawnParticle(Particle.SWEEP_ATTACK, loc, 1);
-        entity.getWorld().playSound(loc, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1, .5f);
     }
 
     /**

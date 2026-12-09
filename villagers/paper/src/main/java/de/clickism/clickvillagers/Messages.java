@@ -12,6 +12,8 @@ import de.clickism.clickgui.menu.Icon;
 import de.clickism.configured.localization.Localization;
 import de.clickism.configured.localization.LocalizationKey;
 import de.clickism.configured.localization.Parameters;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -67,6 +69,7 @@ public enum Messages implements LocalizationKey, Message {
     BABY_VILLAGER,
     ZOMBIE_VILLAGER,
     BABY_ZOMBIE_VILLAGER,
+    WANDERING_TRADER,
     @Parameters("profession")
     VILLAGER_WITH_PROFESSION,
     VILLAGER_HOPPER,
@@ -128,6 +131,10 @@ public enum Messages implements LocalizationKey, Message {
         this.type = type;
     }
 
+    public static String localize(String key, Object... args) {
+        return LOCALIZATION.get(LocalizationKey.of(key), args);
+    }
+
     @Override
     public @NotNull MessageType type() {
         return type != null
@@ -136,30 +143,34 @@ public enum Messages implements LocalizationKey, Message {
     }
 
     @Override
-    public String message(Object... args) {
+    public String string(Object... args) {
         return LOCALIZATION.get(this, args);
     }
 
     @Override
     public String toString() {
-        return message();
+        return string();
     }
 
-    public List<String> lore() {
+    public List<String> loreAsStrings() {
         var pathToLore = name().toLowerCase() + ".lore";
         var text = localize(pathToLore);
         return Arrays.stream(text.split("\n"))
             .collect(Collectors.toCollection(ArrayList::new));
     }
 
-    public static String localize(String key, Object... args) {
-        return LOCALIZATION.get(LocalizationKey.of(key), args);
+    public List<Component> loreAsComponents() {
+        var pathToLore = name().toLowerCase() + ".lore";
+        var text = localize(pathToLore);
+        return Arrays.stream(text.split("\n"))
+            .map(MiniMessage.miniMessage()::deserialize)
+            .collect(Collectors.toCollection(ArrayList::new));
     }
 
     public Icon toIcon(ItemStack itemStack) {
         return Icon.of(itemStack)
-            .setName(message())
-            .setLore(lore());
+            .setName(string())
+            .setLore(loreAsStrings());
     }
 
     public Icon toIcon(Material material) {

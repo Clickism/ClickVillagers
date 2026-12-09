@@ -1,6 +1,5 @@
 package de.clickism.clickvillagers.entity;
 
-import de.clickism.clickcommon.util.Result;
 import de.clickism.configured.Config;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Villager;
@@ -19,6 +18,10 @@ public final class VillagerTextures {
     public static final Config TEXTURE_CONFIG =
         Config.of("plugins/ClickVillagers/textures.json")
             .version(1);
+
+    private VillagerTextures() {
+        // Private constructor
+    }
 
     /**
      * Loads the villager textures from the configuration file.
@@ -59,9 +62,5 @@ public final class VillagerTextures {
     public static Optional<String> textureOf(Entity entity) {
         var value = TEXTURE_CONFIG.getValue(keyOf(entity), String.class);
         return Optional.ofNullable(value);
-    }
-
-    private VillagerTextures() {
-        // Private constructor
     }
 }

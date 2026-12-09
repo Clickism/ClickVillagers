@@ -2,10 +2,16 @@ package de.clickism.clickcommon.entity.listener;
 
 import de.clickism.clickcommon.entity.EntityPickupHandler;
 import de.clickism.clickcommon.entity.PickCause;
-import org.bukkit.*;
+import org.bukkit.GameMode;
+import org.bukkit.Material;
+import org.bukkit.Particle;
+import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
-import org.bukkit.entity.*;
+import org.bukkit.entity.Boat;
+import org.bukkit.entity.ChestBoat;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Minecart;
 import org.bukkit.entity.minecart.RideableMinecart;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -20,6 +26,37 @@ public class EntityPlaceListener implements Listener {
 
     public EntityPlaceListener(EntityPickupHandler handler) {
         this.handler = handler;
+    }
+
+    /**
+     * Plays a sound and particle effect at the given block's location to indicate that an entity has been placed.
+     *
+     * @param block The block where the entity was placed.
+     */
+    public static void playPlaceEffect(Block block) {
+        var location = block.getLocation().add(.5, 0, .5);
+        var world = block.getWorld();
+        world.playSound(location, Sound.ENTITY_PLAYER_ATTACK_WEAK, 1, .5f);
+        world.spawnParticle(Particle.BLOCK, location, 30, block.getRelative(BlockFace.DOWN).getBlockData());
+    }
+
+    /**
+     * Plays a sound and particle effect at the given vehicle's location to indicate that an entity has been placed in it.
+     *
+     * @param vehicle The vehicle where the entity was placed.
+     */
+    public static void playVehiclePlaceEffect(Entity vehicle) {
+        var world = vehicle.getWorld();
+        var sound = (vehicle instanceof Minecart)
+            ? Sound.BLOCK_METAL_BREAK
+            : Sound.BLOCK_WOOD_BREAK;
+        world.playSound(vehicle, sound, 1, .5f);
+        var blockData = (vehicle instanceof Minecart)
+            ? Material.STONE.createBlockData()
+            : Material.OAK_PLANKS.createBlockData();
+        // TODO: Test
+        var location = vehicle.getLocation().add(0, .25, 0);
+        world.spawnParticle(Particle.BLOCK, location, 30, blockData);
     }
 
     @EventHandler
@@ -88,37 +125,6 @@ public class EntityPlaceListener implements Listener {
         if (handler.storesEntity(inventory.getItemInMainHand())) return EquipmentSlot.HAND;
         if (handler.storesEntity(inventory.getItemInOffHand())) return EquipmentSlot.OFF_HAND;
         return null;
-    }
-
-    /**
-     * Plays a sound and particle effect at the given block's location to indicate that an entity has been placed.
-     *
-     * @param block The block where the entity was placed.
-     */
-    public static void playPlaceEffect(Block block) {
-        var location = block.getLocation().add(.5, 0, .5);
-        var world = block.getWorld();
-        world.playSound(location, Sound.ENTITY_PLAYER_ATTACK_WEAK, 1, .5f);
-        world.spawnParticle(Particle.BLOCK, location, 30, block.getRelative(BlockFace.DOWN).getBlockData());
-    }
-
-    /**
-     * Plays a sound and particle effect at the given vehicle's location to indicate that an entity has been placed in it.
-     *
-     * @param vehicle The vehicle where the entity was placed.
-     */
-    public static void playVehiclePlaceEffect(Entity vehicle) {
-        var world = vehicle.getWorld();
-        var sound = (vehicle instanceof Minecart)
-            ? Sound.BLOCK_METAL_BREAK
-            : Sound.BLOCK_WOOD_BREAK;
-        world.playSound(vehicle, sound, 1, .5f);
-        var blockData = (vehicle instanceof Minecart)
-            ? Material.STONE.createBlockData()
-            : Material.OAK_PLANKS.createBlockData();
-        // TODO: Test
-        var location = vehicle.getLocation().add(0, .25, 0);
-        world.spawnParticle(Particle.BLOCK, location, 30, blockData);
     }
 
     /**
