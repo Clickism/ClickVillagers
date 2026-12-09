@@ -1,8 +1,7 @@
-package de.clickism.clickvillagers.claims;
+package de.clickism.clickvillagers.claim;
 
 import de.clickism.clickvillagers.entity.VillagerPicker;
 import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Villager;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;

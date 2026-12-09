@@ -1,4 +1,4 @@
-package de.clickism.clickvillagers.claims;
+package de.clickism.clickvillagers.claim;
 
 import de.clickism.clickcommon.entity.EntityStore;
 import de.clickism.clickvillagers.ClickVillagers;
