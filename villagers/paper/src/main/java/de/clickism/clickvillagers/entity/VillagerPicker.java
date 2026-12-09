@@ -3,6 +3,8 @@ package de.clickism.clickvillagers.entity;
 import de.clickism.clickcommon.entity.EntityItemCodec;
 import de.clickism.clickcommon.entity.EntityPicker;
 import org.bukkit.NamespacedKey;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
 import org.bukkit.plugin.Plugin;
 
 public class VillagerPicker extends EntityPicker {
@@ -19,5 +21,19 @@ public class VillagerPicker extends EntityPicker {
             ),
             new VillagerItemRepresenter()
         );
+    }
+
+    /**
+     * Checks if the given entity is a supported villager type
+     * (villager, zombie villager, or wandering trader).
+     *
+     * @param entity The entity to check.
+     * @return true if the entity is a supported villager type, false otherwise.
+     */
+    public static boolean isSupportedEntity(Entity entity) {
+        var type = entity.getType();
+        return type == EntityType.VILLAGER ||
+               type == EntityType.ZOMBIE_VILLAGER ||
+               type == EntityType.WANDERING_TRADER;
     }
 }

@@ -31,6 +31,7 @@ import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
 import org.bstats.charts.SingleLineChart;
 import org.bukkit.Bukkit;
+import org.bukkit.NamespacedKey;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import javax.annotation.Nullable;
@@ -89,7 +90,7 @@ public final class ClickVillagers extends JavaPlugin {
         CooldownManager cooldownManager = new CooldownManager(() -> COOLDOWN.get() * 1000L);
 
         new InteractListener(this, claimManager, pickupManager,
-                anchorHandler, partnerManager, chatInputListener, menuManager, cooldownManager);
+            anchorHandler, partnerManager, chatInputListener, menuManager, cooldownManager);
         new DispenserListener(this, pickupManager);
         new TradeListener(this);
 
@@ -97,12 +98,12 @@ public final class ClickVillagers extends JavaPlugin {
         this.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, commands -> {
             LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("clickvillagers");
             root.then(PaperCommandAdapter.ofConfig(CONFIG)
-                    .requires(sender -> Permission.CONFIG.has(sender.getSender()))
-                    .add(new SetCommand(Message.CONFIG_SET::send))
-                    .add(new GetCommand(Message.CONFIG_GET::send))
-                    .add(new ReloadCommand(Message.CONFIG_RELOAD::send))
-                    .add(new PathCommand(Message.CONFIG_PATH::send))
-                    .buildRoot());
+                .requires(sender -> Permission.CONFIG.has(sender.getSender()))
+                .add(new SetCommand(Message.CONFIG_SET::send))
+                .add(new GetCommand(Message.CONFIG_GET::send))
+                .add(new ReloadCommand(Message.CONFIG_RELOAD::send))
+                .add(new PathCommand(Message.CONFIG_PATH::send))
+                .buildRoot());
             commands.registrar().register(root.build());
         });
 
@@ -133,11 +134,13 @@ public final class ClickVillagers extends JavaPlugin {
         int pluginId = 27919;
         Metrics metrics = new Metrics(this, pluginId);
         metrics.addCustomChart(new SingleLineChart("active_villager_hoppers",
-                hopperManager::getActiveHopperCount));
-        int hopperTickRate = TICK_HOPPERS.get() ? HOPPER_TICK_RATE.get() : 0;
+            hopperManager::getActiveHopperCount));
+        int hopperTickRate = TICK_HOPPERS.get()
+            ? HOPPER_TICK_RATE.get()
+            : 0;
         metrics.addCustomChart(new SimplePie("hopper_tick_rate", () ->
-                String.valueOf(hopperTickRate)));
+            String.valueOf(hopperTickRate)));
         metrics.addCustomChart(new SimplePie("language", () ->
-                String.valueOf(LANGUAGE.get())));
+            String.valueOf(LANGUAGE.get())));
     }
 }

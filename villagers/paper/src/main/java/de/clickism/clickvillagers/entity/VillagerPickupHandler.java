@@ -15,19 +15,6 @@ public class VillagerPickupHandler extends EntityPickupHandler {
         super(picker);
     }
 
-    /**
-     * Checks if the given entity is a supported villager type
-     * (villager, zombie villager, or wandering trader).
-     *
-     * @param entity The entity to check.
-     * @return true if the entity is a supported villager type, false otherwise.
-     */
-    public static boolean isSupportedEntity(Entity entity) {
-        return entity instanceof Villager ||
-               entity instanceof ZombieVillager ||
-               entity instanceof WanderingTrader;
-    }
-
     @Override
     public boolean isPickable(Entity entity) {
         if (entity instanceof ZombieVillager && !ALLOW_ZOMBIE_VILLAGERS.get()) {
@@ -36,7 +23,7 @@ public class VillagerPickupHandler extends EntityPickupHandler {
         if (entity instanceof WanderingTrader && !ALLOW_WANDERING_TRADERS.get()) {
             return false;
         }
-        return isSupportedEntity(entity);
+        return VillagerPicker.isSupportedEntity(entity);
     }
 
     @Override

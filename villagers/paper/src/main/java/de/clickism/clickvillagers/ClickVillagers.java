@@ -17,6 +17,7 @@ import de.clickism.modrinthupdatechecker.ModrinthUpdateChecker;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+import org.bukkit.NamespacedKey;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.logging.Logger;
@@ -108,5 +109,16 @@ public class ClickVillagers extends JavaPlugin {
             })
             .onError(error -> LOGGER.warning("Failed to check for updates: " + error.getMessage()))
             .check();
+    }
+
+
+    /**
+     * Create a namespaced key with the plugin id as namespace
+     *
+     * @param path the path of the namespaced key
+     * @return the namespaced key
+     */
+    public static NamespacedKey key(String path) {
+        return new NamespacedKey(INSTANCE, path);
     }
 }
