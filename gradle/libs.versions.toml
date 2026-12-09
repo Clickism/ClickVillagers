@@ -1,5 +1,5 @@
 [versions]
-configured = "0.3.2"
+configured = "0.4"
 
 # Define libraries
 [libraries]

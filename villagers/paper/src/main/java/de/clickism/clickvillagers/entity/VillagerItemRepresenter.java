@@ -3,6 +3,7 @@ package de.clickism.clickvillagers.entity;
 import de.clickism.clickcommon.entity.EntityItemRepresenter;
 import de.clickism.clickvillagers.Messages;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Villager;
@@ -24,8 +25,10 @@ public class VillagerItemRepresenter implements EntityItemRepresenter {
         var name = nameOf(entity);
         var lore = loreOf(entity);
         item.editMeta(meta -> {
-            meta.displayName(name);
-            meta.lore(lore);
+            meta.displayName(name.decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE));
+            meta.lore(lore.stream()
+                .map(line -> line.decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE))
+                .toList());
         });
 
         // TODO: Custom model datas

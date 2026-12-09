@@ -17,7 +17,7 @@ public final class VillagerTextures {
      */
     public static final Config TEXTURE_CONFIG =
         Config.of("plugins/ClickVillagers/textures.json")
-            .version(1);
+            .deployFrom(VillagerTextures.class, "/textures.json");
 
     private VillagerTextures() {
         // Private constructor
@@ -43,14 +43,17 @@ public final class VillagerTextures {
         if (entity instanceof WanderingTrader) {
             return "wandering_trader";
         }
-        if (!(entity instanceof Villager villager)) {
-            return "default";
+        if (entity instanceof Villager villager) {
+            if (!villager.isAdult()) {
+                return "baby";
+            }
+            if (villager.getProfession() == Villager.Profession.NONE) {
+                return "default";
+            }
+            // Professions
+            return villager.getProfession().getKey().getKey();
         }
-        if (!villager.isAdult()) {
-            return "baby";
-        }
-        // Professions
-        return villager.getProfession().getKey().getKey();
+        return "default";
     }
 
     /**
@@ -60,7 +63,7 @@ public final class VillagerTextures {
      * @return The texture string associated with the entity.
      */
     public static Optional<String> textureOf(Entity entity) {
-        var value = TEXTURE_CONFIG.getValue(keyOf(entity), String.class);
+        var value = TEXTURE_CONFIG.getOrNull(keyOf(entity), String.class);
         return Optional.ofNullable(value);
     }
 }

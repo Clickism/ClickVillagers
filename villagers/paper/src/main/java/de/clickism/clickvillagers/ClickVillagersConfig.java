@@ -11,7 +11,6 @@ import de.clickism.configured.ConfigOption;
 import de.clickism.configured.KeyGenerator;
 import org.bukkit.entity.Villager;
 
-import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -210,12 +209,11 @@ public interface ClickVillagersConfig {
                 """);
 
     ConfigOption<Map<String, Integer>> CUSTOM_MODEL_DATAS =
-        CONFIG.option("custom_model_datas", (Map<String, Integer>) new HashMap<>(Map.of(
+        CONFIG.mapOption("custom_model_datas", String.class, Integer.class, Map.of(
                 "baby", 0,
                 "zombie", 0,
                 "librarian", 0
-            )))
-            .mapOf(String.class, Integer.class)
+            ))
             .description("""
                 Set a custom model data for the picked up villagers based on professions.
                 This is useful for resource packs that want to change the model/texture of picked up villagers.
