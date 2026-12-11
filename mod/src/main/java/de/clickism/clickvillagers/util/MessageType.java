@@ -23,8 +23,8 @@ public abstract class MessageType {
     ) {
         @Override
         public void playSound(Player player) {
-            VersionHelper.playSound(player, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.MASTER, 1, 1);
-            VersionHelper.playSound(player, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.MASTER, 1, 2);
+            VersionHelper.playSound(player, SoundEvents.NOTE_BLOCK_CHIME, SoundSource.MASTER, 1, 1);
+            VersionHelper.playSound(player, SoundEvents.NOTE_BLOCK_CHIME, SoundSource.MASTER, 1, 2);
         }
     };
 

@@ -7,11 +7,11 @@
 package de.clickism.clickvillagers.event;
 
 import de.clickism.clickvillagers.util.MessageType;
+import de.clickism.clickvillagers.util.SoundHelper;
 import de.clickism.clickvillagers.util.VersionHelper;
 import de.clickism.clickvillagers.villager.PickupHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -57,9 +57,9 @@ public class PlaceVillagerInVehicleListener {
         if (vehicle instanceof AbstractBoat) {
             //?} else
             //if (vehicle instanceof Boat) {
-            VersionHelper.playSound(player, SoundEvents.WOOD_BREAK, SoundSource.MASTER, 1, .5f);
+            VersionHelper.playSound(player, SoundHelper.WOOD_BREAK, SoundSource.MASTER, 1, .5f);
         } else {
-            VersionHelper.playSound(player, SoundEvents.METAL_BREAK, SoundSource.MASTER, 1, .5f);
+            VersionHelper.playSound(player, SoundHelper.METAL_BREAK, SoundSource.MASTER, 1, .5f);
         }
         return InteractionResult.CONSUME;
     }

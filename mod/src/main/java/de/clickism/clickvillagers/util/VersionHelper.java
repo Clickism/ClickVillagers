@@ -6,6 +6,7 @@
 
 package de.clickism.clickvillagers.util;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
@@ -33,6 +34,10 @@ import net.minecraft.util.Prediction;
  //?}
 
 public class VersionHelper {
+    public static void playSound(Player player, Holder<SoundEvent> soundEvent, SoundSource category, float volume, float pitch) {
+        playSound(player, soundEvent.value(), category, volume, pitch);
+    }
+
     public static void playSound(Player player, SoundEvent soundEvent, SoundSource category, float volume, float pitch) {
         //? if >=1.21.11 {
         player.level().playSound(

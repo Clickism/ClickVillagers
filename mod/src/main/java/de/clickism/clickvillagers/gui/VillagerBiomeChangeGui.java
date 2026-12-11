@@ -8,6 +8,7 @@ package de.clickism.clickvillagers.gui;
 
 import eu.pb4.sgui.api.elements.GuiElement;
 import eu.pb4.sgui.api.elements.GuiElementBuilder;
+import de.clickism.clickvillagers.util.SoundHelper;
 import de.clickism.clickvillagers.util.VersionHelper;
 import de.clickism.clickvillagers.villager.VillagerHandler;
 import eu.pb4.sgui.api.gui.GuiLike;
@@ -96,8 +97,8 @@ public class VillagerBiomeChangeGui extends VillagerGui {
                             //.setType(type)
                     );
                     VersionHelper.playSound(player, SoundEvents.COMPOSTER_FILL_SUCCESS, SoundSource.MASTER, 1, .5f);
-                    VersionHelper.playSound(player, SoundEvents.AZALEA_LEAVES_PLACE, SoundSource.MASTER, 1, 1);
-                    VersionHelper.playSound(player, SoundEvents.AZALEA_PLACE, SoundSource.MASTER, 1, 2);
+                    VersionHelper.playSound(player, SoundHelper.AZALEA_LEAVES_PLACE, SoundSource.MASTER, 1, 1);
+                    VersionHelper.playSound(player, SoundHelper.AZALEA_PLACE, SoundSource.MASTER, 1, 2);
                     placeBiomeButtons();
                 });
         //? if >=1.21.5 {

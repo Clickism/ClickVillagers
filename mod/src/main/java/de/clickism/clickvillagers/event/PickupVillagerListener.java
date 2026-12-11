@@ -11,6 +11,7 @@ import de.clickism.clickvillagers.gui.VillagerClaimGui;
 import de.clickism.clickvillagers.gui.VillagerEditGui;
 import de.clickism.clickvillagers.util.CooldownManager;
 import de.clickism.clickvillagers.util.MessageType;
+import de.clickism.clickvillagers.util.SoundHelper;
 import de.clickism.clickvillagers.util.Utils;
 import de.clickism.clickvillagers.util.VersionHelper;
 import de.clickism.clickvillagers.villager.PartnerState;
@@ -166,7 +167,7 @@ public class PickupVillagerListener {
         if (AnchorHandler.isAnchored(entity)) {
             AnchorHandler.removeAnchorEffect(entity);
             MessageType.ANCHOR_REMOVE.sendActionbarSilently(player, Component.literal("You removed this villager's anchor."));
-            VersionHelper.playSound(player, SoundEvents.CHAIN_PLACE, SoundSource.MASTER, 1, 1);
+            VersionHelper.playSound(player, SoundHelper.CHAIN_PLACE, SoundSource.MASTER, 1, 1);
             world.sendParticles(
                     ParticleTypes.WAX_OFF,
                     entity.getX(), entity.getY(), entity.getZ(),
@@ -179,7 +180,7 @@ public class PickupVillagerListener {
             }
             AnchorHandler.addAnchorEffect(entity);
             MessageType.ANCHOR_ADD.sendActionbarSilently(player, Component.literal("You anchored this villager."));
-            VersionHelper.playSound(player, SoundEvents.CHAIN_PLACE, SoundSource.NEUTRAL, 1, .5f);
+            VersionHelper.playSound(player, SoundHelper.CHAIN_PLACE, SoundSource.NEUTRAL, 1, .5f);
             BlockPos posBelow = entity.blockPosition().below();
             world.sendParticles(
                     ParticleTypes.WAX_ON,

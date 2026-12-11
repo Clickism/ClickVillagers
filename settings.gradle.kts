@@ -28,6 +28,7 @@ stonecutter {
         version("26.1", "fabric+noremap")
         version("26.2", "fabric+noremap")
         version("26.3", "fabric+noremap")
-        vcsVersion = "26.3-fabric+noremap"
+        version("26.4", "fabric+noremap")
+        vcsVersion = "26.4-fabric+noremap"
     }
 }
