@@ -219,18 +219,4 @@ public interface ClickVillagersConfig {
                 This is useful for resource packs that want to change the model/texture of picked up villagers.
                 Value 0 will not change the model.
                 """);
-
-    /**
-     * Get the custom model data key for a villager based on its profession, age, and type.
-     *
-     * @param profession The profession of the villager.
-     * @param baby       Whether the villager is a baby.
-     * @param zombie     Whether the villager is a zombie.
-     * @return The custom model data key as a string.
-     */
-    static String getCustomModelDataKey(Villager.Profession profession, boolean baby, boolean zombie) {
-        if (baby) return "baby";
-        if (zombie) return "zombie";
-        return profession.toString().toLowerCase();
-    }
 }

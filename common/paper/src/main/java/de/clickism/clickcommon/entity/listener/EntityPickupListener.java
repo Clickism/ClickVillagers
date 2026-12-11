@@ -16,7 +16,7 @@ public class EntityPickupListener implements Listener {
         this.handler = handler;
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void on(PlayerInteractEntityEvent event) {
         // Only handle main hand interactions
         if (event.getHand() != EquipmentSlot.HAND) return;

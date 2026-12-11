@@ -2,28 +2,36 @@ package de.clickism.clickvillagers.entity;
 
 import de.clickism.clickcommon.entity.EntityPicker;
 import de.clickism.clickcommon.entity.EntityPickupHandler;
+import de.clickism.clickcommon.entity.PickCause;
+import de.clickism.clickcommon.util.Cooldown;
 import de.clickism.clickvillagers.ClickVillagers;
 import de.clickism.clickvillagers.Messages;
 import de.clickism.clickvillagers.Permissions;
-import org.bukkit.entity.*;
+import de.clickism.clickvillagers.claim.VillagerClaimHandler;
+import org.bukkit.entity.AbstractVillager;
+import org.bukkit.entity.Ageable;
+import org.bukkit.entity.Entity;
 import org.bukkit.inventory.ItemStack;
 
 import static de.clickism.clickvillagers.ClickVillagersConfig.*;
 
 public class VillagerPickupHandler extends EntityPickupHandler {
-    public VillagerPickupHandler(EntityPicker picker) {
+    private final VillagerClaimHandler claimHandler;
+    private final Cooldown cooldown;
+
+    public VillagerPickupHandler(
+        EntityPicker picker,
+        VillagerClaimHandler claimHandler,
+        Cooldown cooldown
+    ) {
         super(picker);
+        this.claimHandler = claimHandler;
+        this.cooldown = cooldown;
     }
 
     @Override
     public boolean isPickable(Entity entity) {
-        if (entity instanceof ZombieVillager && !ALLOW_ZOMBIE_VILLAGERS.get()) {
-            return false;
-        }
-        if (entity instanceof WanderingTrader && !ALLOW_WANDERING_TRADERS.get()) {
-            return false;
-        }
-        return VillagerPicker.isSupportedEntity(entity);
+        return VillagerPicker.isSupportedAndEnabledEntity(entity);
     }
 
     @Override
@@ -40,15 +48,28 @@ public class VillagerPickupHandler extends EntityPickupHandler {
             return false;
         }
 
+        // TODO: Clean up
+        var isClaimed = claimHandler.claimer().isClaimed(entity);
+        if (request.cause() == PickCause.HOPPER) {
+            if (isClaimed && IGNORE_CLAIMED_VILLAGERS.get()) return false;
+            if (entity instanceof Ageable ageable && !ageable.isAdult() && IGNORE_BABY_VILLAGERS.get()) {
+                return false;
+            }
+        }
+
         var player = request.player();
         if (player != null) {
-            // TODO: Use ClaimManager to check if the villager is claimed
-            boolean placeholder = false; // Placeholder for actual claim check
-            boolean bypassPermission = placeholder && CLAIMED_VILLAGERS_BYPASS_PERMISSIONS.get();
+            if (!claimHandler.checkAccessAndNotify(entity, player)) {
+                return false;
+            }
+            var bypassPermission = isClaimed && CLAIMED_VILLAGERS_BYPASS_PERMISSIONS.get();
             if (!bypassPermission && Permissions.PICKUP.lacksAndNotify(player)) {
                 return false;
             }
-            // TODO: Check cooldown
+            if (!isClaimed && cooldown.has(player) && Permissions.BYPASS_COOLDOWNS.lacks(player)) {
+                Messages.PICK_UP_COOLDOWN.sendActionbar(player, cooldown.remainingSeconds(player));
+                return false;
+            }
         }
         return super.canPickup(request);
     }
@@ -70,7 +91,9 @@ public class VillagerPickupHandler extends EntityPickupHandler {
         }
         super.onPickup(request, item);
         Messages.PICK_UP_VILLAGER.sendActionbarSilent(player);
-        // TODO: Give cooldown
+        if (!claimHandler.claimer().isClaimed(request.entity())) {
+            cooldown.give(player);
+        }
     }
 
     @Override

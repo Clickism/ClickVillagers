@@ -59,7 +59,7 @@ public class EntityPlaceListener implements Listener {
         world.spawnParticle(Particle.BLOCK, location, 30, blockData);
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onPlaceOnBlock(BlockPlaceEvent event) {
         // Handle block place
         var player = event.getPlayer();
@@ -86,7 +86,7 @@ public class EntityPlaceListener implements Listener {
             });
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onPlaceInVehicle(PlayerInteractEntityEvent event) {
         // Handle place entity in vehicles (minecarts, boats)
         if (event.getHand() != EquipmentSlot.HAND) return;

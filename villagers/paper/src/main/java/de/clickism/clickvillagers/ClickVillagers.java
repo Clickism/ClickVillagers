@@ -5,6 +5,13 @@ import de.clickism.clickcommon.UpdateNotifier;
 import de.clickism.clickcommon.entity.listener.EntityDispenserListener;
 import de.clickism.clickcommon.entity.listener.EntityPickupListener;
 import de.clickism.clickcommon.entity.listener.EntityPlaceListener;
+import de.clickism.clickcommon.util.Cooldown;
+import de.clickism.clickvillagers.anchor.VillagerAnchorHandler;
+import de.clickism.clickvillagers.anchor.VillagerAnchorer;
+import de.clickism.clickvillagers.anchor.VillagerTransformListener;
+import de.clickism.clickvillagers.claim.VillagerClaimHandler;
+import de.clickism.clickvillagers.claim.VillagerClaimer;
+import de.clickism.clickvillagers.claim.VillagerGriefListener;
 import de.clickism.clickvillagers.entity.VillagerPicker;
 import de.clickism.clickvillagers.entity.VillagerPickupHandler;
 import de.clickism.clickvillagers.entity.VillagerTextures;
@@ -61,14 +68,23 @@ public class ClickVillagers extends JavaPlugin {
     }
 
     private void registerEvents() {
-        var picker = new VillagerPicker(this);
-        var handler = new VillagerPickupHandler(picker);
+        var claimer = new VillagerClaimer();
+        var anchorer = new VillagerAnchorer();
+        var cooldownManager = Cooldown.ofSeconds(COOLDOWN::get);
+
+        var claimHandler = new VillagerClaimHandler(claimer, cooldownManager);
+        var anchorHandler = new VillagerAnchorHandler(anchorer, claimHandler);
+        var picker = new VillagerPicker(this, claimer, anchorer);
+        var pickupHandler = new VillagerPickupHandler(picker, claimHandler, cooldownManager);
 
         // Register event listeners
         var manager = getServer().getPluginManager();
-        manager.registerEvents(new EntityPickupListener(handler), this);
-        manager.registerEvents(new EntityPlaceListener(handler), this);
-        manager.registerEvents(new EntityDispenserListener(handler, ENABLE_DISPENSERS::get), this);
+        manager.registerEvents(new VillagerInteractListener(claimHandler, anchorHandler), this);
+        manager.registerEvents(new EntityPickupListener(pickupHandler), this);
+        manager.registerEvents(new EntityPlaceListener(pickupHandler), this);
+        manager.registerEvents(new EntityDispenserListener(pickupHandler, ENABLE_DISPENSERS::get), this);
+        manager.registerEvents(new VillagerGriefListener(claimer), this);
+        manager.registerEvents(new VillagerTransformListener(anchorer), this);
 
         manager.registerEvents(updateNotifier, this);
     }

@@ -2,7 +2,10 @@ package de.clickism.clickvillagers.entity;
 
 import de.clickism.clickcommon.entity.EntityItemRepresenter;
 import de.clickism.clickvillagers.Messages;
+import de.clickism.clickvillagers.anchor.VillagerAnchorer;
+import de.clickism.clickvillagers.claim.VillagerClaimer;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
@@ -15,14 +18,27 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class VillagerItemRepresenter implements EntityItemRepresenter {
+    private final VillagerClaimer claimer;
+    private final VillagerAnchorer anchorer;
+
+    public VillagerItemRepresenter(VillagerClaimer claimer, VillagerAnchorer anchorer) {
+        this.claimer = claimer;
+        this.anchorer = anchorer;
+    }
+
     @Override
     public ItemStack represent(Entity entity) {
         var item = new ItemStack(Material.PLAYER_HEAD);
         VillagerTextures.textureOf(entity)
-            .ifPresent(texture -> setPlayerHeadTexture(item, texture));
+            .ifPresent(texture -> {
+                setPlayerHeadTexture(item, texture.texture());
+                // Set custom model data if available
+                if (texture.modelData() != null) {
+                    item.editMeta(meta -> meta.setCustomModelData(texture.modelData()));
+                }
+            });
 
-        // Add name
-        var name = nameOf(entity);
+        var name = nameOf(entity).colorIfAbsent(NamedTextColor.YELLOW);
         var lore = loreOf(entity);
         item.editMeta(meta -> {
             meta.displayName(name.decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE));
@@ -31,15 +47,28 @@ public class VillagerItemRepresenter implements EntityItemRepresenter {
                 .toList());
         });
 
-        // TODO: Custom model datas
-
-        // TODO: Implement
         return item;
     }
 
     private List<Component> loreOf(Entity entity) {
         var lore = new ArrayList<>(Messages.VILLAGER.loreAsComponents());
-        // TODO: Implement metadata lore
+        var claimed = claimer.isClaimed(entity);
+        // TODO: Clean up
+        if (claimed) {
+            lore.add(Component.text("🔑 ", NamedTextColor.GOLD)
+                .append(Messages.INFO_OWNER.component().colorIfAbsent(NamedTextColor.GOLD))
+                .append(Component.text(": ", NamedTextColor.GOLD))
+                .append(Component.text(claimer.ownerNameOf(entity), NamedTextColor.WHITE)));
+        }
+        if (anchorer.isAnchored(entity)) {
+            lore.add(Component.text("⚓ ", NamedTextColor.DARK_AQUA)
+                .append(Messages.INFO_ANCHORED.component().colorIfAbsent(NamedTextColor.DARK_AQUA)));
+        }
+        if (claimed && !claimer.isTradingOpen(entity)) {
+            lore.add(Component.text("👥 ", NamedTextColor.RED)
+                .append(Messages.INFO_TRADE_CLOSED.component().colorIfAbsent(NamedTextColor.RED)));
+        }
+        // TODO: Add formatted trades lore
         return lore;
     }
 
@@ -97,8 +126,10 @@ public class VillagerItemRepresenter implements EntityItemRepresenter {
                     ? VILLAGER
                     : BABY_VILLAGER;
             }
-            if (entity instanceof ZombieVillager) {
-                return ZOMBIE_VILLAGER;
+            if (entity instanceof ZombieVillager zombie) {
+                return zombie.isAdult()
+                    ? ZOMBIE_VILLAGER
+                    : BABY_ZOMBIE_VILLAGER;
             }
             if (entity instanceof WanderingTrader) {
                 return WANDERING_TRADER;

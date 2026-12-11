@@ -46,6 +46,6 @@ public enum Permissions implements Permission {
 
     @Override
     public void notifyNoPermission(CommandSender sender) {
-        throw new UnsupportedOperationException("Implement me");
+        Messages.NO_PERMISSION.send(sender);
     }
 }

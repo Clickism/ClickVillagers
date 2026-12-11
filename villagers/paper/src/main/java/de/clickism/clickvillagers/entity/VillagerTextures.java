@@ -1,5 +1,6 @@
 package de.clickism.clickvillagers.entity;
 
+import de.clickism.clickcommon.util.TextureData;
 import de.clickism.configured.Config;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Villager;
@@ -60,10 +61,9 @@ public final class VillagerTextures {
      * Retrieves the texture associated with the given entity.
      *
      * @param entity The entity for which to retrieve the texture.
-     * @return The texture string associated with the entity.
+     * @return The texture data associated with the entity.
      */
-    public static Optional<String> textureOf(Entity entity) {
-        var value = TEXTURE_CONFIG.getOrNull(keyOf(entity), String.class);
-        return Optional.ofNullable(value);
+    public static Optional<TextureData> textureOf(Entity entity) {
+        return TEXTURE_CONFIG.getOptional(keyOf(entity), TextureData.class);
     }
 }

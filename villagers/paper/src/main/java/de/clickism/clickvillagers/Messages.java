@@ -99,6 +99,7 @@ public enum Messages implements LocalizationKey, Message {
 
     @Parameters("seconds")
     PICK_UP_COOLDOWN(MessageTypes.FAIL),
+    @Parameters("seconds")
     CLAIM_COOLDOWN(MessageTypes.FAIL),
 
     @Parameters({"option", "value"})
@@ -115,8 +116,7 @@ public enum Messages implements LocalizationKey, Message {
     public static final Localization LOCALIZATION =
         Localization.of(lang -> "plugins/ClickVillagers/lang/" + lang + ".json")
             .resourceProvider(ClickVillagers.class, lang -> "/lang/" + lang + ".json")
-            .fallbackLanguage("en_US")
-            .version(8);
+            .fallbackLanguage("en_US");
 
     /**
      * The MessageType associated with this message.
