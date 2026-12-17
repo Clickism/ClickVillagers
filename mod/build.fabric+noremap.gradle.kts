@@ -20,7 +20,7 @@ repositories {
     mavenLocal()
 }
 
-val configuredVersion = "0.3.2"
+val configuredVersion = "0.4"
 
 dependencies {
     // Fabric
@@ -35,7 +35,7 @@ dependencies {
     implementation(include("de.clickism:configured-core:${configuredVersion}")!!)
     implementation(include("de.clickism:configured-yaml:${configuredVersion}")!!)
     implementation(include("de.clickism:configured-json:${configuredVersion}")!!)
-    implementation(include("de.clickism:configured-fabric-noremap-command-adapter:${configuredVersion}")!!)
+    implementation(include("de.clickism:configured-command-adapter:${configuredVersion}+${property("deps.configured_command_adapter")}")!!)
     // Configured Dependency
     implementation(include("org.yaml:snakeyaml:2.0")!!)
 }

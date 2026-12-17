@@ -1,5 +1,5 @@
 plugins {
-	id("net.fabricmc.fabric-loom-remap") version "1.15-SNAPSHOT"
+	id("net.fabricmc.fabric-loom-remap") version "1.19-SNAPSHOT"
 	id("me.modmuss50.mod-publish-plugin") version "2.2.0"
 }
 
@@ -19,7 +19,7 @@ repositories {
 	mavenLocal()
 }
 
-val configuredVersion = "0.3.2"
+val configuredVersion = "0.4"
 
 dependencies {
 	// Fabric
@@ -35,7 +35,7 @@ dependencies {
 	implementation(include("de.clickism:configured-core:${configuredVersion}")!!)
 	implementation(include("de.clickism:configured-yaml:${configuredVersion}")!!)
 	implementation(include("de.clickism:configured-json:${configuredVersion}")!!)
-	modImplementation(include("de.clickism:configured-fabric-command-adapter:${configuredVersion}")!!)
+	modImplementation(include("de.clickism:configured-command-adapter:${configuredVersion}+${property("deps.configured_command_adapter")}")!!)
 	// Configured Dependency
 	implementation(include("org.yaml:snakeyaml:2.0")!!)
 }

@@ -24,7 +24,7 @@ repositories {
     maven("https://repo.papermc.io/repository/maven-public/")
 }
 
-val configuredVersion = "0.3.2"
+val configuredVersion = "0.4"
 
 dependencies {
     // Paper
@@ -36,7 +36,7 @@ dependencies {
     implementation("de.clickism:configured-yaml:$configuredVersion")
     implementation("de.clickism:configured-json:$configuredVersion")
     implementation("de.clickism:configured-localization:$configuredVersion")
-    implementation("de.clickism:configured-paper-command-adapter:$configuredVersion")
+    implementation("de.clickism:configured-command-adapter:$configuredVersion+1.21-paper")
     // Update Checker
     implementation("de.clickism:modrinth-update-checker:1.0")
     // Metrics

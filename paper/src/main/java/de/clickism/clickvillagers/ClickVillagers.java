@@ -18,11 +18,11 @@ import de.clickism.clickvillagers.villager.AnchorManager;
 import de.clickism.clickvillagers.villager.ClaimManager;
 import de.clickism.clickvillagers.villager.PartnerManager;
 import de.clickism.clickvillagers.villager.PickupManager;
-import de.clickism.configured.papercommandadapter.PaperCommandAdapter;
-import de.clickism.configured.papercommandadapter.command.GetCommand;
-import de.clickism.configured.papercommandadapter.command.PathCommand;
-import de.clickism.configured.papercommandadapter.command.ReloadCommand;
-import de.clickism.configured.papercommandadapter.command.SetCommand;
+import de.clickism.configured.commandadapter.command.GetCommand;
+import de.clickism.configured.commandadapter.command.PathCommand;
+import de.clickism.configured.commandadapter.command.ReloadCommand;
+import de.clickism.configured.commandadapter.command.SetCommand;
+import de.clickism.configured.commandadapter.platform.paper.PaperCommandAdapter;
 import de.clickism.modrinthupdatechecker.ModrinthUpdateChecker;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
@@ -98,10 +98,10 @@ public final class ClickVillagers extends JavaPlugin {
             LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("clickvillagers");
             root.then(PaperCommandAdapter.ofConfig(CONFIG)
                     .requires(sender -> Permission.CONFIG.has(sender.getSender()))
-                    .add(new SetCommand(Message.CONFIG_SET::send))
-                    .add(new GetCommand(Message.CONFIG_GET::send))
-                    .add(new ReloadCommand(Message.CONFIG_RELOAD::send))
-                    .add(new PathCommand(Message.CONFIG_PATH::send))
+                    .add(new SetCommand<>(Message.CONFIG_SET::send))
+                    .add(new GetCommand<>(Message.CONFIG_GET::send))
+                    .add(new ReloadCommand<>(Message.CONFIG_RELOAD::send))
+                    .add(new PathCommand<>(Message.CONFIG_PATH::send))
                     .buildRoot());
             commands.registrar().register(root.build());
         });

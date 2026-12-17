@@ -14,8 +14,8 @@ repositories {
     mavenLocal()
 }
 
-val minConfiguredVersion = "0.3"
-val configuredVersion = "0.3.2"
+val minConfiguredVersion = "0.4"
+val configuredVersion = "0.4"
 
 dependencies {
     // Configured
@@ -27,7 +27,10 @@ dependencies {
     configured("core")
     configured("yaml")
     configured("json")
-    configured("neoforge-command-adapter")
+    val commandAdapterVersion = "$configuredVersion+${property("deps.configured_command_adapter")}"
+    jarJar(implementation("de.clickism:configured-command-adapter:$commandAdapterVersion") { isChanging = true }) {
+        version { strictly(commandAdapterVersion) }
+    }
     jarJar(implementation("de.clickism:fgui-neoforge:1.0+$minecraftVersion") { isChanging = true }) {
         version { strictly("1.0+$minecraftVersion") }
     }

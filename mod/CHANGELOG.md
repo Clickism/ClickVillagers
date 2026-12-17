@@ -1,2 +1,2 @@
-- Fixed: Crash when attempting to pick up a villager with a job.
-- Fixed: Unnecessary "Couldn't read villager data" errors.
+- Added 26.4 support.
+- Updated to Configured 0.4.
