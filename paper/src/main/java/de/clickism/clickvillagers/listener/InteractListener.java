@@ -148,7 +148,7 @@ public class InteractListener implements Listener {
         if (claimManager.isTradeOpen(villager)) return;
         if (Permission.BYPASS_CLAIMS.has(player)) return;
         if (claimManager.isOwner(villager, player)) return;
-        if (partnerManager.isPartner(claimManager.getOwnerUUID(villager), player.getName())) return;
+        if (partnerManager.isPartner(claimManager.getOwnerUUID(villager), player)) return;
         event.setCancelled(true);
         Message.BELONGS_TO.send(player, claimManager.getOwnerName(villager));
     }

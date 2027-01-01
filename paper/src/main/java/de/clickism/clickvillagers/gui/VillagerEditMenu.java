@@ -20,8 +20,10 @@ import de.clickism.clickvillagers.villager.PickupManager;
 import de.clickism.clickvillagers.villager.VillagerTextures;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.UUID;
@@ -64,7 +66,7 @@ public class VillagerEditMenu extends Menu {
                                     20 * 10
                             );
                         }),
-                partnerManager.getPartners(player.getUniqueId())
+                partnerManager.getPartnerDisplayNames(player.getUniqueId())
         ));
         addButton(13, getTradeButton(villager, claimManager));
         addButton(14, Button.withIcon(BUTTON_REDIRECT_CHANGE_BIOME_MENU
@@ -107,33 +109,76 @@ public class VillagerEditMenu extends Menu {
 
     protected void handlePartnerInput(String input, Player player, PartnerManager partnerManager) {
         UUID uuid = player.getUniqueId();
-        if (partnerManager.isPartner(uuid, input)) {
-            partnerManager.removePartner(uuid, input);
-            PARTNER_REMOVE.send(player, input);
-            return;
-        }
-        if (!isValidPartner(player, input)) {
+        String trimmed = input.trim();
+        if (trimmed.isEmpty()) {
             Message.INVALID_PARTNER.send(player);
             Message.ENTER_PARTNER_TIMEOUT.sendSilently(player);
             return;
         }
-        if (partnerManager.getPartners(uuid).size() > PARTNER_LIMIT_PER_PLAYER.get()
-            && Permission.BYPASS_LIMITS.lacks(player)) {
-            Message.PARTNER_LIMIT_REACHED.send(player);
+        String removedDisplayName = partnerManager.removePartnerByInput(uuid, trimmed);
+        if (removedDisplayName != null) {
+            PARTNER_REMOVE.send(player, removedDisplayName);
             return;
         }
-        partnerManager.addPartner(uuid, input);
-        PARTNER_ADD.send(player, input);
+        OfflinePlayer target = resolvePartnerTarget(player, trimmed, partnerManager);
+        if (target == null) {
+            Message.INVALID_PARTNER.send(player);
+            Message.ENTER_PARTNER_TIMEOUT.sendSilently(player);
+            return;
+        }
+        if (partnerManager.isPartner(uuid, target)) {
+            String displayName = partnerManager.getPartnerDisplayName(target.getUniqueId());
+            partnerManager.removePartner(uuid, target);
+            PARTNER_REMOVE.send(player, displayName);
+            return;
+        }
+        int limit = PARTNER_LIMIT_PER_PLAYER.get();
+        if (partnerManager.getPartnerCount(uuid) >= limit
+            && Permission.BYPASS_LIMITS.lacks(player)) {
+            Message.PARTNER_LIMIT_REACHED.send(player, limit);
+            return;
+        }
+        String knownName = target.getName();
+        if (knownName == null && PartnerManager.parseUUID(trimmed) == null) {
+            knownName = trimmed;
+        }
+        partnerManager.addPartner(uuid, target.getUniqueId(), knownName);
+        PARTNER_ADD.send(player, partnerManager.getPartnerDisplayName(target.getUniqueId()));
     }
 
-    protected boolean isValidPartner(Player player, String input) {
-        if (input.equals(player.getName())) {
-            return false;
+    @Nullable
+    protected OfflinePlayer resolvePartnerTarget(Player player, String input, PartnerManager partnerManager) {
+        UUID parsedUuid = PartnerManager.parseUUID(input);
+        if (parsedUuid != null) {
+            if (parsedUuid.equals(player.getUniqueId())) {
+                return null;
+            }
+            OfflinePlayer target = partnerManager.getOfflinePlayer(parsedUuid);
+            if (target == null) {
+                return null;
+            }
+            if (VALIDATE_PARTNER_NAMES.get() && !target.isOnline() && !target.hasPlayedBefore()) {
+                return null;
+            }
+            return target;
         }
-        if (!VALIDATE_PARTNER_NAMES.get()) {
-            return input.length() >= 3 && !input.contains(" ");
+        if (input.equalsIgnoreCase(player.getName()) || input.contains(" ")) {
+            return null;
         }
-        return Bukkit.getOfflinePlayer(input).hasPlayedBefore();
+        if (!VALIDATE_PARTNER_NAMES.get() && input.length() < 3) {
+            return null;
+        }
+        OfflinePlayer target = partnerManager.resolvePlayerByName(input);
+        if (target == null || target.getUniqueId() == null) {
+            return null;
+        }
+        if (target.getUniqueId().equals(player.getUniqueId())) {
+            return null;
+        }
+        if (VALIDATE_PARTNER_NAMES.get() && !target.isOnline() && !target.hasPlayedBefore()) {
+            return null;
+        }
+        return target;
     }
 
     private Button addPartnerLore(Button button, Collection<String> partners) {
